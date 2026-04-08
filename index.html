@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Trainer — English Year 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a1a;background:#f8f7f4;min-height:100vh;padding:1rem}
+.app{max-width:860px;margin:0 auto;padding:1rem 0}
+.app-header{text-align:center;padding:2rem 1rem 1.5rem;border-bottom:1px solid #e0ddd6;margin-bottom:1.5rem}
+.app-header h1{font-size:22px;font-weight:500;letter-spacing:-0.3px;margin-bottom:0.25rem}
+.app-header p{font-size:14px;color:#6b6b6b}
+.topic-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.topic-btn{padding:0.75rem 0.5rem;border:1px solid #d0cdc6;border-radius:12px;background:#fff;cursor:pointer;font-size:12px;font-weight:500;color:#6b6b6b;text-align:center;transition:all 0.15s;font-family:inherit;line-height:1.4}
+.topic-btn:hover{background:#f0ede8;color:#1a1a1a}
+.topic-btn.active{border-color:#888;color:#1a1a1a;background:#f0ede8}
+.topic-btn .icon{font-size:20px;display:block;margin-bottom:4px}
+.chk-wrap{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#22c55e;margin-left:4px;vertical-align:middle;opacity:0;transition:opacity 0.3s}
+.chk-wrap.done{opacity:1}
+.chk-wrap svg{display:block}
+.section{display:none}.section.active{display:block}
+.tab-bar{display:flex;border-bottom:1px solid #e0ddd6;margin-bottom:1.5rem;overflow-x:auto}
+.tab{padding:0.6rem 1rem;font-size:13px;color:#6b6b6b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;white-space:nowrap;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#1a1a1a;font-weight:500}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.pb-wrap{height:4px;background:#e0ddd6;border-radius:2px;margin-bottom:1.5rem}
+.pb{height:4px;background:#22c55e;border-radius:2px;transition:width 0.4s}
+.expl-block{background:#f0ede8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;font-size:14px;line-height:1.7}
+.expl-block h3{font-size:15px;font-weight:500;margin-bottom:0.5rem}
+.structure-flow{display:flex;flex-direction:column;gap:8px;margin:0.75rem 0}
+.structure-step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.step-badge{width:38px;height:38px;border-radius:50%;background:#1a1a1a;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body h4{font-size:13px;font-weight:500;margin-bottom:2px}
+.step-body p{font-size:13px;color:#444;line-height:1.5}
+.phrase-section{margin-bottom:1rem}
+.phrase-section h4{font-size:12px;font-weight:500;color:#6b6b6b;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.5rem;padding-bottom:4px;border-bottom:1px solid #e0ddd6}
+.phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.phrase-pill{background:#fff;border:1px solid #d0cdc6;border-radius:8px;padding:0.5rem 0.75rem;font-size:13px;font-style:italic;color:#1a1a1a;line-height:1.4}
+.tip-box{background:#e8f4fd;border:1px solid #b8d9f0;border-radius:8px;padding:0.75rem 1rem;margin:0.75rem 0;font-size:13px;line-height:1.6}
+.tip-box strong{color:#1a5276}
+.note-box{background:#fef9c3;border:1px solid #fde68a;border-radius:8px;padding:0.75rem 1rem;margin:0.75rem 0;font-size:13px;line-height:1.6}
+.note-box strong{color:#854d0e}
+.exercise-card{border:1px solid #e0ddd6;border-radius:12px;padding:1.25rem;margin-bottom:1rem;background:#fff}
+.exercise-card h3{font-size:14px;font-weight:500;margin-bottom:0.5rem;color:#6b6b6b}
+.wordbox{font-size:12px;color:#6b6b6b;margin-bottom:1rem;padding:0.5rem 0.75rem;background:#f0ede8;border-radius:8px;line-height:1.6}
+.gap-list{display:flex;flex-direction:column;gap:0.9rem}
+.gap-row{font-size:14px;line-height:2.2}
+.gap-input{border:none;border-bottom:1.5px solid #888;background:transparent;font-size:14px;font-family:inherit;color:#1a1a1a;width:180px;text-align:center;outline:none;padding:0 4px}
+.gap-input.sm{width:110px}
+.gap-input:focus{border-bottom-color:#1a1a1a}
+.gap-input.correct{border-bottom-color:#22c55e;color:#16a34a}
+.gap-input.wrong{border-bottom-color:#ef4444;color:#dc2626}
+.mc-block{display:flex;flex-direction:column;gap:1.25rem}
+.mc-q-item p{font-size:14px;margin-bottom:0.5rem;line-height:1.5}
+.mc-options{display:flex;flex-direction:column;gap:5px}
+.mc-btn{padding:0.45rem 0.75rem;border:1px solid #d0cdc6;border-radius:8px;background:#fff;font-size:13px;text-align:left;cursor:pointer;transition:all 0.15s;color:#1a1a1a;font-family:inherit;line-height:1.4}
+.mc-btn:hover:not(:disabled){background:#f0ede8}
+.mc-btn.correct{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.mc-btn.wrong{border-color:#ef4444;background:#fef2f2;color:#b91c1c}
+.check-btn{margin-top:1rem;padding:0.5rem 1.25rem;border:1px solid #d0cdc6;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;color:#1a1a1a;transition:all 0.15s;font-family:inherit}
+.check-btn:hover{background:#f0ede8}
+.feedback{margin-top:0.75rem;font-size:13px;padding:0.5rem 0.75rem;border-radius:8px}
+.feedback.ok{background:#f0fdf4;color:#15803d}
+.feedback.err{background:#fef2f2;color:#b91c1c}
+.vocab-intro{font-size:14px;color:#6b6b6b;margin-bottom:1rem;line-height:1.6}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:0.75rem}
+.match-col{display:flex;flex-direction:column;gap:6px}
+.match-item{padding:0.5rem 0.75rem;border:1px solid #d0cdc6;border-radius:8px;font-size:13px;cursor:pointer;background:#fff;color:#1a1a1a;text-align:center;transition:all 0.15s;line-height:1.4}
+.match-item:hover:not(.matched):not(.selected){background:#f0ede8}
+.match-item.selected{border-color:#1a1a1a;background:#f0ede8}
+.match-item.matched{border-color:#22c55e;background:#f0fdf4;color:#15803d;cursor:default}
+.match-item.wrong-pick{border-color:#ef4444;animation:shake 0.3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="app-header">
+  <h1>Presentation Trainer</h1>
+  <p>English &middot; Year 10 &middot; B1&ndash;B2 &nbsp;|&nbsp; Structure &middot; Phrases &middot; Exercises</p>
+</div>
+<div class="topic-nav">
+  <button class="topic-btn active" onclick="showTopic('migration',this)">
+    <span class="icon">&#127758;</span>Migration
+    <span class="chk-wrap" id="chk-migration"><svg width="8" height="6" viewBox="0 0 8 6"><polyline points="1,3 3,5 7,1" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <button class="topic-btn" onclick="showTopic('ecology',this)">
+    <span class="icon">&#127807;</span>Ecological Problems
+    <span class="chk-wrap" id="chk-ecology"><svg width="8" height="6" viewBox="0 0 8 6"><polyline points="1,3 3,5 7,1" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+  <button class="topic-btn" onclick="showTopic('globalisation',this)">
+    <span class="icon">&#128279;</span>Globalisation
+    <span class="chk-wrap" id="chk-globalisation"><svg width="8" height="6" viewBox="0 0 8 6"><polyline points="1,3 3,5 7,1" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
+</div>
+
+<!-- MIGRATION -->
+<div class="section active" id="sec-migration">
+  <div class="pb-wrap"><div class="pb" id="pb-migration" style="width:0%"></div></div>
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('migration','guide',this)">Structure &amp; Phrases</button>
+    <button class="tab" onclick="showTab('migration','ex1',this)">Exercise 1 &mdash; Gaps</button>
+    <button class="tab" onclick="showTab('migration','ex2',this)">Exercise 2 &mdash; MC</button>
+    <button class="tab" onclick="showTab('migration','ex3',this)">Exercise 3 &mdash; Match</button>
+  </div>
+  <div class="tab-panel active" id="migration-guide">
+    <div class="expl-block">
+      <h3>Presentation structure &mdash; Migration</h3>
+      <div class="structure-flow">
+        <div class="structure-step"><div class="step-badge">1</div><div class="step-body"><h4>Introduction</h4><p>Greet the audience, introduce your topic, and outline what you will cover.</p></div></div>
+        <div class="structure-step"><div class="step-badge">2</div><div class="step-body"><h4>Main point 1 &mdash; Causes of migration</h4><p>Explain push and pull factors with concrete examples (war, poverty, better opportunities).</p></div></div>
+        <div class="structure-step"><div class="step-badge">3</div><div class="step-body"><h4>Main point 2 &mdash; Types of migrants</h4><p>Distinguish refugees, asylum seekers, and economic migrants. Use statistics (e.g. UNHCR data).</p></div></div>
+        <div class="structure-step"><div class="step-badge">4</div><div class="step-body"><h4>Main point 3 &mdash; Challenges &amp; solutions</h4><p>Discuss integration, humanitarian aid, and the responsibilities of host countries.</p></div></div>
+        <div class="structure-step"><div class="step-badge">5</div><div class="step-body"><h4>Conclusion</h4><p>Summarise your main points, give your personal opinion, and invite questions.</p></div></div>
+      </div>
+    </div>
+    <div class="expl-block">
+      <h3>Useful phrases</h3>
+      <div class="phrase-section"><h4>Opening</h4><div class="phrase-grid">
+        <div class="phrase-pill">"Good morning. Today I'm going to talk about migration and its causes."</div>
+        <div class="phrase-pill">"I'll start by &hellip; , then move on to &hellip; , and finally &hellip;"</div>
+        <div class="phrase-pill">"By the end of my talk, you will understand &hellip;"</div>
+        <div class="phrase-pill">"Migration is one of the most pressing issues of our time."</div>
+      </div></div>
+      <div class="phrase-section"><h4>Transitions</h4><div class="phrase-grid">
+        <div class="phrase-pill">"Let's now turn to the topic of &hellip;"</div>
+        <div class="phrase-pill">"Moving on to my next point, &hellip;"</div>
+        <div class="phrase-pill">"This brings me to &hellip;"</div>
+        <div class="phrase-pill">"Having looked at &hellip; , let me now discuss &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Facts &amp; examples</h4><div class="phrase-grid">
+        <div class="phrase-pill">"According to the UNHCR, over 100 million people are displaced worldwide."</div>
+        <div class="phrase-pill">"For example, in Germany, &hellip;"</div>
+        <div class="phrase-pill">"One reason for this is &hellip;"</div>
+        <div class="phrase-pill">"Studies show that &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Opinion &amp; conclusion</h4><div class="phrase-grid">
+        <div class="phrase-pill">"In my opinion, every country has a responsibility to &hellip;"</div>
+        <div class="phrase-pill">"To sum up, migration requires global cooperation."</div>
+        <div class="phrase-pill">"I strongly believe that &hellip;"</div>
+        <div class="phrase-pill">"Thank you for your attention. I'm happy to answer any questions."</div>
+      </div></div>
+    </div>
+    <div class="tip-box"><strong>Content ideas:</strong> Push &amp; pull factors &middot; refugee vs. asylum seeker vs. economic migrant &middot; UNHCR statistics &middot; integration challenges &middot; humanitarian aid &middot; host country responsibilities</div>
+    <div class="note-box"><strong>Delivery tips:</strong> Speak clearly, not too fast &middot; make eye contact &middot; use pauses for emphasis &middot; don't read from notes &middot; use signposting phrases so your audience can follow.</div>
+  </div>
+  <div class="tab-panel" id="migration-ex1">
+    <div class="exercise-card">
+      <h3>Exercise 1 &mdash; Fill in the gaps (10 sentences)</h3>
+      <div class="wordbox">Words: <em>outline &middot; according &middot; example &middot; moving &middot; brings &middot; turning &middot; opinion &middot; sum &middot; conclude &middot; attention</em></div>
+      <div class="gap-list">
+        <div class="gap-row">1. Good morning. I'd like to <input class="gap-input sm" data-ans="outline" id="m1"> what I will cover in my presentation today.</div>
+        <div class="gap-row">2. <input class="gap-input" data-ans="according" id="m2"> to the UNHCR, over 100 million people are currently displaced worldwide.</div>
+        <div class="gap-row">3. For <input class="gap-input sm" data-ans="example" id="m3">, many refugees from Syria have sought asylum in Germany.</div>
+        <div class="gap-row">4. <input class="gap-input sm" data-ans="moving" id="m4"> on to my second point, I'd like to look at pull factors.</div>
+        <div class="gap-row">5. This <input class="gap-input sm" data-ans="brings" id="m5"> me to the question of integration in the host country.</div>
+        <div class="gap-row">6. Now, <input class="gap-input sm" data-ans="turning" id="m6"> to the issue of border control policies in Europe &hellip;</div>
+        <div class="gap-row">7. In my <input class="gap-input sm" data-ans="opinion" id="m7">, every country has a responsibility to help refugees.</div>
+        <div class="gap-row">8. To <input class="gap-input sm" data-ans="sum" id="m8"> up, migration is one of the most important global challenges today.</div>
+        <div class="gap-row">9. I would like to <input class="gap-input sm" data-ans="conclude" id="m9"> by saying that international cooperation is essential.</div>
+        <div class="gap-row">10. Thank you for your <input class="gap-input" data-ans="attention" id="m10">. I'm happy to take any questions.</div>
+      </div>
+      <button class="check-btn" onclick="checkGaps('migration','ex1',['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'])">Check answers</button>
+      <div class="feedback" id="fb-migration-ex1" style="display:none"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="migration-ex2">
+    <div class="exercise-card">
+      <h3>Exercise 2 &mdash; Multiple choice (10 questions)</h3>
+      <p class="vocab-intro">Choose the most appropriate presentation phrase for each situation.</p>
+      <div class="mc-block" id="mc-migration">
+        <div class="mc-q-item"><p>1. You want to start your presentation. Which is the best opening?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',0)">"Migration is a very important topic."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',0)">"Good morning. Today I'm going to talk about the causes and effects of migration."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',0)">"I will now begin my presentation."</button></div></div>
+        <div class="mc-q-item"><p>2. You move from push to pull factors. Which transition is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',1)">"Also, pull factors are important."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',1)">"Having looked at push factors, let's now turn to the pull factors that attract migrants."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',1)">"Pull factors, okay, let me talk about them."</button></div></div>
+        <div class="mc-q-item"><p>3. You want to introduce a statistic. Which phrase is most appropriate?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',2)">"Many, many people are migrants."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',2)">"According to the UNHCR, over 100 million people were displaced in 2022."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',2)">"Someone said there are a lot of refugees."</button></div></div>
+        <div class="mc-q-item"><p>4. You want to share your personal view. Which phrase fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',3)">"In my opinion, European countries should take more responsibility for refugees."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',3)">"Everyone thinks migration is a problem."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',3)">"Migration is obviously difficult."</button></div></div>
+        <div class="mc-q-item"><p>5. You want to give a concrete example. Which opening is correct?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',4)">"Like, for instance, it is &hellip;"</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',4)">"For example, in Germany, over a million refugees arrived in 2015 alone."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',4)">"There is one example which is &hellip;"</button></div></div>
+        <div class="mc-q-item"><p>6. You are at the end. How do you signal the conclusion?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',5)">"Okay, I'm almost done."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',5)">"To sum up, migration is driven by complex push and pull factors and requires global cooperation."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',5)">"That was my presentation."</button></div></div>
+        <div class="mc-q-item"><p>7. You want to tell the audience your outline. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',6)">"I'll start by explaining push and pull factors, then move on to integration, and finally give my opinion."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',6)">"My presentation has three parts."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',6)">"I will talk about different things."</button></div></div>
+        <div class="mc-q-item"><p>8. You want to invite questions at the end. Which is most appropriate?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',7)">"Does anyone want to say something?"</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',7)">"Thank you for your attention. I'd be happy to answer any questions."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',7)">"Okay, that's it."</button></div></div>
+        <div class="mc-q-item"><p>9. You want to contrast two ideas. Which linking phrase is correct?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',8)">"Also, &hellip;"</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',8)">"On the other hand, many host countries struggle with limited resources."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',8)">"Because of this, &hellip;"</button></div></div>
+        <div class="mc-q-item"><p>10. Which phrase best introduces a cause?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',9)">"The reason is because &hellip;"</button><button class="mc-btn" onclick="mcA(this,'correct','mc-migration',9)">"One reason for this increase in migration is the growing number of conflicts worldwide."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-migration',9)">"This happens because reasons."</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="migration-ex3">
+    <div class="exercise-card">
+      <h3>Exercise 3 &mdash; Match phrase + function (5 pairs)</h3>
+      <p class="vocab-intro">Match each presentation phrase on the left to its communicative function on the right.</p>
+      <div class="match-grid">
+        <div class="match-col" id="match-migration-words">
+          <div class="match-item" data-group="migration" data-id="mw1" onclick="matchClick(this)">"Good morning. Today I'm going to talk about &hellip;"</div>
+          <div class="match-item" data-group="migration" data-id="mw2" onclick="matchClick(this)">"According to the UNHCR, &hellip;"</div>
+          <div class="match-item" data-group="migration" data-id="mw3" onclick="matchClick(this)">"Moving on to my next point, &hellip;"</div>
+          <div class="match-item" data-group="migration" data-id="mw4" onclick="matchClick(this)">"In my opinion, &hellip;"</div>
+          <div class="match-item" data-group="migration" data-id="mw5" onclick="matchClick(this)">"To sum up, &hellip;"</div>
+        </div>
+        <div class="match-col" id="match-migration-defs">
+          <div class="match-item" data-group="migration" data-id="md1" onclick="matchClick(this)">Opening / introducing the topic</div>
+          <div class="match-item" data-group="migration" data-id="md2" onclick="matchClick(this)">Citing a source or statistic</div>
+          <div class="match-item" data-group="migration" data-id="md3" onclick="matchClick(this)">Transitioning to a new point</div>
+          <div class="match-item" data-group="migration" data-id="md4" onclick="matchClick(this)">Expressing a personal view</div>
+          <div class="match-item" data-group="migration" data-id="md5" onclick="matchClick(this)">Signalling the conclusion</div>
+        </div>
+      </div>
+      <div class="feedback" id="fb-migration-ex3" style="display:none;margin-top:0.75rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ECOLOGY -->
+<div class="section" id="sec-ecology">
+  <div class="pb-wrap"><div class="pb" id="pb-ecology" style="width:0%"></div></div>
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('ecology','guide',this)">Structure &amp; Phrases</button>
+    <button class="tab" onclick="showTab('ecology','ex1',this)">Exercise 1 &mdash; Gaps</button>
+    <button class="tab" onclick="showTab('ecology','ex2',this)">Exercise 2 &mdash; MC</button>
+    <button class="tab" onclick="showTab('ecology','ex3',this)">Exercise 3 &mdash; Match</button>
+  </div>
+  <div class="tab-panel active" id="ecology-guide">
+    <div class="expl-block">
+      <h3>Presentation structure &mdash; Ecological Problems</h3>
+      <div class="structure-flow">
+        <div class="structure-step"><div class="step-badge">1</div><div class="step-body"><h4>Introduction</h4><p>Hook the audience with a striking fact or rhetorical question. State your topic clearly.</p></div></div>
+        <div class="structure-step"><div class="step-badge">2</div><div class="step-body"><h4>Main point 1 &mdash; The problem</h4><p>Explain the key ecological issues: climate change, pollution, loss of biodiversity. Use data.</p></div></div>
+        <div class="structure-step"><div class="step-badge">3</div><div class="step-body"><h4>Main point 2 &mdash; Causes</h4><p>Discuss main causes: fossil fuels, deforestation, overconsumption, industrial emissions.</p></div></div>
+        <div class="structure-step"><div class="step-badge">4</div><div class="step-body"><h4>Main point 3 &mdash; Solutions</h4><p>Present solutions: renewable energy, international agreements, individual action.</p></div></div>
+        <div class="structure-step"><div class="step-badge">5</div><div class="step-body"><h4>Conclusion</h4><p>Summarise the urgency. Give your personal view. End with a call to action.</p></div></div>
+      </div>
+    </div>
+    <div class="expl-block">
+      <h3>Useful phrases</h3>
+      <div class="phrase-section"><h4>Opening with impact</h4><div class="phrase-grid">
+        <div class="phrase-pill">"Did you know that the last decade was the hottest ever recorded?"</div>
+        <div class="phrase-pill">"Imagine a world where coral reefs no longer exist &hellip;"</div>
+        <div class="phrase-pill">"Today I want to draw your attention to &hellip;"</div>
+        <div class="phrase-pill">"This is one of the greatest challenges of our time."</div>
+      </div></div>
+      <div class="phrase-section"><h4>Problems &amp; causes</h4><div class="phrase-grid">
+        <div class="phrase-pill">"One of the main causes of &hellip; is &hellip;"</div>
+        <div class="phrase-pill">"This is largely due to &hellip;"</div>
+        <div class="phrase-pill">"As a result of &hellip;, we are seeing &hellip;"</div>
+        <div class="phrase-pill">"The consequences of this are &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Solutions</h4><div class="phrase-grid">
+        <div class="phrase-pill">"One possible solution would be to &hellip;"</div>
+        <div class="phrase-pill">"Governments could &hellip; in order to &hellip;"</div>
+        <div class="phrase-pill">"On an individual level, we can &hellip;"</div>
+        <div class="phrase-pill">"If we &hellip;, it would help to &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Conclusion &amp; call to action</h4><div class="phrase-grid">
+        <div class="phrase-pill">"In conclusion, we must act now before it is too late."</div>
+        <div class="phrase-pill">"Every one of us can make a difference by &hellip;"</div>
+        <div class="phrase-pill">"I strongly believe that &hellip;"</div>
+        <div class="phrase-pill">"Thank you. Are there any questions?"</div>
+      </div></div>
+    </div>
+    <div class="tip-box"><strong>Content ideas:</strong> Greenhouse gases &amp; global warming &middot; deforestation &amp; biodiversity loss &middot; plastic pollution &middot; Paris Agreement &middot; renewable energy &middot; personal carbon footprint &middot; role of industry vs. individuals</div>
+    <div class="note-box"><strong>Opening tip:</strong> A rhetorical question or shocking statistic grabs attention immediately &mdash; e.g. <em>"Did you know that every minute, one million plastic bottles are sold worldwide?"</em></div>
+  </div>
+  <div class="tab-panel" id="ecology-ex1">
+    <div class="exercise-card">
+      <h3>Exercise 1 &mdash; Fill in the gaps (10 sentences)</h3>
+      <div class="wordbox">Words: <em>attention &middot; due &middot; result &middot; solution &middot; conclude &middot; individual &middot; consequences &middot; causes &middot; imagine &middot; action</em></div>
+      <div class="gap-list">
+        <div class="gap-row">1. Today I want to draw your <input class="gap-input" data-ans="attention" id="e1"> to one of the most urgent problems of our time.</div>
+        <div class="gap-row">2. <input class="gap-input sm" data-ans="imagine" id="e2"> a world where entire species have disappeared and coral reefs no longer exist.</div>
+        <div class="gap-row">3. One of the main <input class="gap-input sm" data-ans="causes" id="e3"> of global warming is the burning of fossil fuels.</div>
+        <div class="gap-row">4. This is largely <input class="gap-input sm" data-ans="due" id="e4"> to the rapid increase in industrial emissions since the 20th century.</div>
+        <div class="gap-row">5. As a <input class="gap-input sm" data-ans="result" id="e5"> of deforestation, thousands of species lose their habitat every year.</div>
+        <div class="gap-row">6. The <input class="gap-input" data-ans="consequences" id="e6"> of inaction will be felt by future generations worldwide.</div>
+        <div class="gap-row">7. One possible <input class="gap-input sm" data-ans="solution" id="e7"> would be to invest heavily in renewable energy sources.</div>
+        <div class="gap-row">8. On an <input class="gap-input" data-ans="individual" id="e8"> level, we can reduce our carbon footprint by using public transport.</div>
+        <div class="gap-row">9. I would like to <input class="gap-input sm" data-ans="conclude" id="e9"> by calling on everyone to take responsibility for our planet.</div>
+        <div class="gap-row">10. Every one of us can take <input class="gap-input sm" data-ans="action" id="e10"> &mdash; starting today, starting now.</div>
+      </div>
+      <button class="check-btn" onclick="checkGaps('ecology','ex1',['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'])">Check answers</button>
+      <div class="feedback" id="fb-ecology-ex1" style="display:none"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ecology-ex2">
+    <div class="exercise-card">
+      <h3>Exercise 2 &mdash; Multiple choice (10 questions)</h3>
+      <p class="vocab-intro">Choose the most appropriate presentation phrase for each situation.</p>
+      <div class="mc-block" id="mc-ecology">
+        <div class="mc-q-item"><p>1. You want to open with a hook. Which is most effective?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',0)">"Today I will talk about climate change."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',0)">"Did you know that the last decade was the hottest in recorded history? This is why we must act now."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',0)">"Climate change is a big problem."</button></div></div>
+        <div class="mc-q-item"><p>2. You want to explain the main cause of global warming. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',1)">"The main cause of global warming is the burning of fossil fuels, which releases large amounts of CO2."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',1)">"Global warming is caused by many things."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',1)">"People burn coal and that causes problems."</button></div></div>
+        <div class="mc-q-item"><p>3. You want to describe a consequence. Which phrase is most appropriate?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',2)">"Because of this, things get worse."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',2)">"As a result of deforestation, many species are losing their natural habitat."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',2)">"This is a bad consequence."</button></div></div>
+        <div class="mc-q-item"><p>4. You want to introduce a solution. Which phrase fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',3)">"One possible solution would be to invest significantly in renewable energy sources."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',3)">"We should do something about it."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',3)">"The solution is easy."</button></div></div>
+        <div class="mc-q-item"><p>5. You want to mention what individuals can do. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',4)">"Normal people can do things too."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',4)">"On an individual level, we can reduce our carbon footprint by using public transport and eating less meat."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',4)">"Everyone should help."</button></div></div>
+        <div class="mc-q-item"><p>6. You want to express your personal view. Which phrase is correct?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',5)">"People should care more."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',5)">"I strongly believe that governments must set legally binding targets to reduce emissions."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',5)">"In my view, climate change is bad."</button></div></div>
+        <div class="mc-q-item"><p>7. You want to move from causes to solutions. Which transition is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',6)">"Now that we have looked at the causes, let's turn to some possible solutions."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',6)">"Okay, now solutions."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',6)">"Also, solutions exist."</button></div></div>
+        <div class="mc-q-item"><p>8. You want to use a rhetorical question for impact. Which fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',7)">"Can you answer this question?"</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',7)">"Is this really the future we want to leave for our children?"</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',7)">"What do you think about climate change?"</button></div></div>
+        <div class="mc-q-item"><p>9. Which phrase best signals the conclusion?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',8)">"So, that was it."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',8)">"In conclusion, ecological problems require urgent action at both a global and individual level."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',8)">"I'm almost finished now."</button></div></div>
+        <div class="mc-q-item"><p>10. You want to end with a call to action. Which is most powerful?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',9)">"So please do something."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-ecology',9)">"Every one of us can make a difference &mdash; the time to act is now."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-ecology',9)">"Thank you and goodbye."</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="ecology-ex3">
+    <div class="exercise-card">
+      <h3>Exercise 3 &mdash; Match phrase + function (5 pairs)</h3>
+      <p class="vocab-intro">Match each presentation phrase on the left to its communicative function on the right.</p>
+      <div class="match-grid">
+        <div class="match-col" id="match-ecology-words">
+          <div class="match-item" data-group="ecology" data-id="ew1" onclick="matchClick(this)">"Did you know that the last decade was the hottest ever recorded?"</div>
+          <div class="match-item" data-group="ecology" data-id="ew2" onclick="matchClick(this)">"One of the main causes of global warming is &hellip;"</div>
+          <div class="match-item" data-group="ecology" data-id="ew3" onclick="matchClick(this)">"Now that we've looked at causes, let's turn to solutions."</div>
+          <div class="match-item" data-group="ecology" data-id="ew4" onclick="matchClick(this)">"One possible solution would be to &hellip;"</div>
+          <div class="match-item" data-group="ecology" data-id="ew5" onclick="matchClick(this)">"Every one of us can make a difference &mdash; the time to act is now."</div>
+        </div>
+        <div class="match-col" id="match-ecology-defs">
+          <div class="match-item" data-group="ecology" data-id="ed1" onclick="matchClick(this)">Attention-grabbing opening / hook</div>
+          <div class="match-item" data-group="ecology" data-id="ed2" onclick="matchClick(this)">Identifying a cause</div>
+          <div class="match-item" data-group="ecology" data-id="ed3" onclick="matchClick(this)">Transitioning between main points</div>
+          <div class="match-item" data-group="ecology" data-id="ed4" onclick="matchClick(this)">Presenting a solution</div>
+          <div class="match-item" data-group="ecology" data-id="ed5" onclick="matchClick(this)">Ending with a call to action</div>
+        </div>
+      </div>
+      <div class="feedback" id="fb-ecology-ex3" style="display:none;margin-top:0.75rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBALISATION -->
+<div class="section" id="sec-globalisation">
+  <div class="pb-wrap"><div class="pb" id="pb-globalisation" style="width:0%"></div></div>
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('globalisation','guide',this)">Structure &amp; Phrases</button>
+    <button class="tab" onclick="showTab('globalisation','ex1',this)">Exercise 1 &mdash; Gaps</button>
+    <button class="tab" onclick="showTab('globalisation','ex2',this)">Exercise 2 &mdash; MC</button>
+    <button class="tab" onclick="showTab('globalisation','ex3',this)">Exercise 3 &mdash; Match</button>
+  </div>
+  <div class="tab-panel active" id="globalisation-guide">
+    <div class="expl-block">
+      <h3>Presentation structure &mdash; Globalisation</h3>
+      <div class="structure-flow">
+        <div class="structure-step"><div class="step-badge">1</div><div class="step-body"><h4>Introduction</h4><p>Hook with a relatable everyday example (e.g. your smartphone's global supply chain). State your focus clearly.</p></div></div>
+        <div class="structure-step"><div class="step-badge">2</div><div class="step-body"><h4>Main point 1 &mdash; Advantages</h4><p>Economic growth, job creation, lower prices for consumers, cultural exchange.</p></div></div>
+        <div class="structure-step"><div class="step-badge">3</div><div class="step-body"><h4>Main point 2 &mdash; Disadvantages</h4><p>Inequality, exploitation of workers, loss of local culture, environmental cost of global transport.</p></div></div>
+        <div class="structure-step"><div class="step-badge">4</div><div class="step-body"><h4>Main point 3 &mdash; Your position</h4><p>Give a balanced judgement. Is globalisation mostly positive or negative? Justify with evidence.</p></div></div>
+        <div class="structure-step"><div class="step-badge">5</div><div class="step-body"><h4>Conclusion</h4><p>Summarise both sides. Call for fairer globalisation. Invite questions.</p></div></div>
+      </div>
+    </div>
+    <div class="expl-block">
+      <h3>Useful phrases</h3>
+      <div class="phrase-section"><h4>Opening with an example</h4><div class="phrase-grid">
+        <div class="phrase-pill">"Take your smartphone: its parts come from over 40 countries."</div>
+        <div class="phrase-pill">"In today's interconnected world, &hellip;"</div>
+        <div class="phrase-pill">"Globalisation affects all of us &mdash; whether we realise it or not."</div>
+        <div class="phrase-pill">"My presentation examines both the benefits and the drawbacks of globalisation."</div>
+      </div></div>
+      <div class="phrase-section"><h4>Advantages &amp; disadvantages</h4><div class="phrase-grid">
+        <div class="phrase-pill">"One major advantage is &hellip;"</div>
+        <div class="phrase-pill">"On the positive side, &hellip;"</div>
+        <div class="phrase-pill">"However, one major drawback is &hellip;"</div>
+        <div class="phrase-pill">"Critics argue that &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Balanced judgement</h4><div class="phrase-grid">
+        <div class="phrase-pill">"Weighing up both sides, I believe &hellip;"</div>
+        <div class="phrase-pill">"Although &hellip;, I would argue that &hellip;"</div>
+        <div class="phrase-pill">"On balance, globalisation has more benefits than drawbacks because &hellip;"</div>
+        <div class="phrase-pill">"What we need is a fairer form of globalisation that &hellip;"</div>
+      </div></div>
+      <div class="phrase-section"><h4>Conclusion</h4><div class="phrase-grid">
+        <div class="phrase-pill">"To sum up, globalisation brings both opportunities and challenges."</div>
+        <div class="phrase-pill">"The key is how we manage and regulate it."</div>
+        <div class="phrase-pill">"I strongly believe that fairer trade rules are needed."</div>
+        <div class="phrase-pill">"Thank you. I'd be happy to answer any questions."</div>
+      </div></div>
+    </div>
+    <div class="tip-box"><strong>Content ideas:</strong> Free trade &amp; tariffs &middot; multinational corporations &middot; supply chains &middot; outsourcing &middot; inequality (Global North vs. South) &middot; cultural exchange vs. cultural loss &middot; environmental cost of transport &middot; interdependence</div>
+    <div class="note-box"><strong>Structure tip:</strong> For a "discuss both sides" presentation, clearly signal when you move from advantages to disadvantages &mdash; e.g. <em>"However, globalisation also has significant drawbacks that we must not ignore."</em></div>
+  </div>
+  <div class="tab-panel" id="globalisation-ex1">
+    <div class="exercise-card">
+      <h3>Exercise 1 &mdash; Fill in the gaps (10 sentences)</h3>
+      <div class="wordbox">Words: <em>interconnected &middot; advantage &middot; benefits &middot; however &middot; drawback &middot; critics &middot; argue &middot; weighing &middot; balance &middot; fairer</em></div>
+      <div class="gap-list">
+        <div class="gap-row">1. In today's <input class="gap-input" data-ans="interconnected" id="g1"> world, no country can exist in isolation from global trade.</div>
+        <div class="gap-row">2. One major <input class="gap-input" data-ans="advantage" id="g2"> of globalisation is that it has lifted millions of people out of poverty.</div>
+        <div class="gap-row">3. On the positive side, consumers <input class="gap-input sm" data-ans="benefits" id="g3"> from lower prices due to global competition.</div>
+        <div class="gap-row">4. <input class="gap-input sm" data-ans="however" id="g4">, one major <input class="gap-input sm" data-ans="drawback" id="g5"> is the growing gap between rich and poor countries.</div>
+        <div class="gap-row">5. <input class="gap-input sm" data-ans="critics" id="g6"> argue that multinational corporations exploit workers in developing countries.</div>
+        <div class="gap-row">6. Some economists <input class="gap-input sm" data-ans="argue" id="g7"> that free trade always benefits the stronger party more.</div>
+        <div class="gap-row">7. <input class="gap-input" data-ans="weighing" id="g8"> up both sides, I believe globalisation has more potential benefits than risks.</div>
+        <div class="gap-row">8. On <input class="gap-input sm" data-ans="balance" id="g9">, globalisation has changed our world positively, but not without costs.</div>
+        <div class="gap-row">9. What we need is a <input class="gap-input sm" data-ans="fairer" id="g10"> form of globalisation that protects workers and the environment.</div>
+      </div>
+      <button class="check-btn" onclick="checkGaps('globalisation','ex1',['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'])">Check answers</button>
+      <div class="feedback" id="fb-globalisation-ex1" style="display:none"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="globalisation-ex2">
+    <div class="exercise-card">
+      <h3>Exercise 2 &mdash; Multiple choice (10 questions)</h3>
+      <p class="vocab-intro">Choose the most appropriate phrase for each situation in a globalisation presentation.</p>
+      <div class="mc-block" id="mc-globalisation">
+        <div class="mc-q-item"><p>1. You want to open with a relatable example. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',0)">"Globalisation is about trade."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',0)">"Take your smartphone: its screen comes from South Korea, its chips from Taiwan, assembled in China. This is globalisation in action."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',0)">"There is a lot of globalisation today."</button></div></div>
+        <div class="mc-q-item"><p>2. You want to introduce an advantage. Which phrase fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',1)">"One major advantage of globalisation is that it has created millions of jobs in developing countries."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',1)">"Globalisation is good because it helps."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',1)">"An advantage of it is jobs."</button></div></div>
+        <div class="mc-q-item"><p>3. You want to move to the disadvantages. Which transition is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',2)">"But it's also bad."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',2)">"However, globalisation also has significant drawbacks that we must not ignore."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',2)">"Now the negative side."</button></div></div>
+        <div class="mc-q-item"><p>4. You want to present a critic's view. Which phrase is correct?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',3)">"Some people are not happy about it."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',3)">"Critics argue that multinational corporations prioritise profit over the wellbeing of workers."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',3)">"It is bad because critics say so."</button></div></div>
+        <div class="mc-q-item"><p>5. You want to give a balanced judgement. Which is most academic?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',4)">"I think it's okay overall."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',4)">"Weighing up both sides, I would argue that globalisation, if properly regulated, can benefit all countries."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',4)">"Globalisation is both good and bad."</button></div></div>
+        <div class="mc-q-item"><p>6. You want to signal the positive side. Which phrase fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',5)">"On the positive side, free trade has helped reduce the price of everyday goods for consumers worldwide."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',5)">"The positive side is good."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',5)">"Positively, globalisation &hellip;"</button></div></div>
+        <div class="mc-q-item"><p>7. You want to describe growing inequality. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',6)">"Rich countries are richer and poor countries are poorer."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',6)">"Globalisation has led to growing inequality, with wealthy nations benefiting far more than developing ones."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',6)">"There is more inequality now."</button></div></div>
+        <div class="mc-q-item"><p>8. You want to call for fairer globalisation. Which fits?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',7)">"We need to change globalisation."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',7)">"What we need is a fairer form of globalisation that protects workers' rights and the environment."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',7)">"Globalisation should be better."</button></div></div>
+        <div class="mc-q-item"><p>9. You want to conclude with a summary. Which is most appropriate?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',8)">"To sum up, globalisation brings both opportunities and challenges &mdash; the key is how we manage it."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',8)">"So that was everything."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',8)">"In the end, it's complicated."</button></div></div>
+        <div class="mc-q-item"><p>10. You want to use a concrete everyday example. Which is best?</p><div class="mc-options"><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',9)">"Globalisation affects things we buy."</button><button class="mc-btn" onclick="mcA(this,'correct','mc-globalisation',9)">"For example, the T-shirt you are wearing may have been designed in Europe, made in Bangladesh, and sold by a US company."</button><button class="mc-btn" onclick="mcA(this,'wrong','mc-globalisation',9)">"Our clothes come from other countries."</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="globalisation-ex3">
+    <div class="exercise-card">
+      <h3>Exercise 3 &mdash; Match phrase + function (5 pairs)</h3>
+      <p class="vocab-intro">Match each presentation phrase on the left to its communicative function on the right.</p>
+      <div class="match-grid">
+        <div class="match-col" id="match-globalisation-words">
+          <div class="match-item" data-group="globalisation" data-id="gw1" onclick="matchClick(this)">"Take your smartphone: its parts come from over 40 countries."</div>
+          <div class="match-item" data-group="globalisation" data-id="gw2" onclick="matchClick(this)">"One major advantage of globalisation is &hellip;"</div>
+          <div class="match-item" data-group="globalisation" data-id="gw3" onclick="matchClick(this)">"However, one major drawback is &hellip;"</div>
+          <div class="match-item" data-group="globalisation" data-id="gw4" onclick="matchClick(this)">"Weighing up both sides, I believe &hellip;"</div>
+          <div class="match-item" data-group="globalisation" data-id="gw5" onclick="matchClick(this)">"What we need is a fairer form of globalisation that &hellip;"</div>
+        </div>
+        <div class="match-col" id="match-globalisation-defs">
+          <div class="match-item" data-group="globalisation" data-id="gd1" onclick="matchClick(this)">Attention-grabbing opening example</div>
+          <div class="match-item" data-group="globalisation" data-id="gd2" onclick="matchClick(this)">Introducing an advantage</div>
+          <div class="match-item" data-group="globalisation" data-id="gd3" onclick="matchClick(this)">Introducing a disadvantage</div>
+          <div class="match-item" data-group="globalisation" data-id="gd4" onclick="matchClick(this)">Giving a balanced personal judgement</div>
+          <div class="match-item" data-group="globalisation" data-id="gd5" onclick="matchClick(this)">Ending with a constructive call to action</div>
+        </div>
+      </div>
+      <div class="feedback" id="fb-globalisation-ex3" style="display:none;margin-top:0.75rem"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const matchPairs={'mw1':'md1','mw2':'md2','mw3':'md3','mw4':'md4','mw5':'md5','ew1':'ed1','ew2':'ed2','ew3':'ed3','ew4':'ed4','ew5':'ed5','gw1':'gd1','gw2':'gd2','gw3':'gd3','gw4':'gd4','gw5':'gd5'};
+const allPairs={};
+Object.entries(matchPairs).forEach(([k,v])=>{allPairs[k]=v;allPairs[v]=k});
+const progress={migration:{ex1:false,ex2:false,ex3:false},ecology:{ex1:false,ex2:false,ex3:false},globalisation:{ex1:false,ex2:false,ex3:false}};
+const mcDone={};
+let matchSel=null;
+function showTopic(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sec-'+id).classList.add('active');btn.classList.add('active');}
+function showTab(topic,tab,el){const sec=document.getElementById('sec-'+topic);sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));sec.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById(topic+'-'+tab).classList.add('active');}
+function updateProgress(topic){const done=Object.values(progress[topic]).filter(Boolean).length;document.getElementById('pb-'+topic).style.width=Math.round(done/3*100)+'%';if(done===3)document.getElementById('chk-'+topic).classList.add('done');}
+function checkGaps(topic,ex,ids){let ok=0;const valid=ids.filter(id=>document.getElementById(id));valid.forEach(id=>{const inp=document.getElementById(id);const ans=inp.dataset.ans.toLowerCase().trim();const val=inp.value.toLowerCase().trim();if(val===ans){inp.classList.add('correct');inp.classList.remove('wrong');ok++;}else{inp.classList.add('wrong');inp.classList.remove('correct');}});const fb=document.getElementById('fb-'+topic+'-'+ex);fb.style.display='block';if(ok===valid.length){fb.className='feedback ok';fb.textContent='All '+valid.length+' correct! Well done.';if(!progress[topic][ex]){progress[topic][ex]=true;updateProgress(topic);}}else{fb.className='feedback err';fb.textContent=ok+' of '+valid.length+' correct. Check your answers and try again.';}}
+function mcA(btn,type,group,qIdx){const container=document.getElementById(group);const q=container.querySelectorAll('.mc-q-item')[qIdx];if(q.querySelector('.correct,.wrong'))return;q.querySelectorAll('.mc-btn').forEach(b=>b.disabled=true);btn.classList.add(type);const topic=group.replace('mc-','');if(!mcDone[group])mcDone[group]={};mcDone[group][qIdx]=true;if(Object.keys(mcDone[group]).length===container.querySelectorAll('.mc-q-item').length){if(!progress[topic]['ex2']){progress[topic]['ex2']=true;updateProgress(topic);}}}
+function shuffleCol(id){const col=document.getElementById(id);if(!col)return;const items=[...col.querySelectorAll('.match-item')];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));col.appendChild(items[j]);items.splice(j,1,items[i]);}}
+function matchClick(el){if(el.classList.contains('matched'))return;const group=el.dataset.group;const id=el.dataset.id;if(!matchSel){matchSel=el;el.classList.add('selected');}else{if(matchSel===el){matchSel=null;el.classList.remove('selected');return;}const selId=matchSel.dataset.id;if(allPairs[selId]===id){el.classList.add('matched');matchSel.classList.add('matched');el.classList.remove('selected');matchSel.classList.remove('selected');matchSel=null;const wCol=document.getElementById('match-'+group+'-words');const dCol=document.getElementById('match-'+group+'-defs');const all=[...wCol.querySelectorAll('.match-item'),...dCol.querySelectorAll('.match-item')];if(all.every(i=>i.classList.contains('matched'))){const fb=document.getElementById('fb-'+group+'-ex3');fb.style.display='block';fb.className='feedback ok';fb.textContent='All 5 pairs matched correctly! Well done.';if(!progress[group]['ex3']){progress[group]['ex3']=true;updateProgress(group);}}}else{el.classList.add('wrong-pick');matchSel.classList.add('wrong-pick');const prev=matchSel;matchSel=null;setTimeout(()=>{el.classList.remove('wrong-pick');prev.classList.remove('wrong-pick');prev.classList.remove('selected');},400);}}}
+document.addEventListener('DOMContentLoaded',function(){shuffleCol('match-migration-defs');shuffleCol('match-ecology-defs');shuffleCol('match-globalisation-defs');});
+</script>
+</body>
+</html>
